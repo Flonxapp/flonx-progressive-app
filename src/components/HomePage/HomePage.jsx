@@ -26,13 +26,17 @@ const HomePage = () => {
 
   const [autocomplete, setAutocomplete] = useState(null);
   const [allVenues, setAllVenues] = useState([]);
+  // venues load once we know the location, or without it if the visitor
+  // blocks location or doesn't answer the prompt
+  const [locationReady, setLocationReady] = useState(false);
+  const [locationOff, setLocationOff] = useState(false);
 
 
   const currentLocationRef = useRef({ lat: null, lng: null, address: "" });
 
   const { data: venue, isLoading } = useGetVenueQuery(
     { searchTerm, page: currentPage, limit: pageSize, lat, lng, maxDistance },
-    { skip: !lat || !lng }
+    { skip: !locationReady }
   );
 
   const { isLoaded } = useJsApiLoader({
@@ -57,36 +61,53 @@ const HomePage = () => {
   };
 
   useEffect(() => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const currentLat = pos.coords.latitude;
-          const currentLng = pos.coords.longitude;
+    const showAllVenues = () => {
+      setLocationOff(true);
+      setLocationReady(true);
+    };
+    // don't keep the page empty while the permission prompt is open
+    const fallback = setTimeout(() => setLocationReady(true), 6000);
 
-          setLat(currentLat);
-          setLng(currentLng);
-          setCurrentPage(1);
-          setAllVenues([]);
-
-          currentLocationRef.current.lat = currentLat;
-          currentLocationRef.current.lng = currentLng;
-
-          // ✅ Google Maps load হলে address দেখাও
-          if (window.google) {
-            reverseGeocode(currentLat, currentLng);
-          } else {
-         
-            const interval = setInterval(() => {
-              if (window.google) {
-                clearInterval(interval);
-                reverseGeocode(currentLat, currentLng);
-              }
-            }, 300);
-          }
-        },
-        (err) => console.error("Location permission denied", err)
-      );
+    if (!navigator.geolocation) {
+      clearTimeout(fallback);
+      showAllVenues();
+      return;
     }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const currentLat = pos.coords.latitude;
+        const currentLng = pos.coords.longitude;
+
+        clearTimeout(fallback);
+        setLat(currentLat);
+        setLng(currentLng);
+        setLocationOff(false);
+        setLocationReady(true);
+        setCurrentPage(1);
+        setAllVenues([]);
+
+        currentLocationRef.current.lat = currentLat;
+        currentLocationRef.current.lng = currentLng;
+
+        // ✅ Google Maps load হলে address দেখাও
+        if (window.google) {
+          reverseGeocode(currentLat, currentLng);
+        } else {
+       
+          const interval = setInterval(() => {
+            if (window.google) {
+              clearInterval(interval);
+              reverseGeocode(currentLat, currentLng);
+            }
+          }, 300);
+        }
+      },
+      () => {
+        clearTimeout(fallback);
+        showAllVenues();
+      }
+    );
+    return () => clearTimeout(fallback);
   }, []);
 
   // ✅ venue data merge
@@ -126,6 +147,8 @@ const HomePage = () => {
 
         setLat(newLat);
         setLng(newLng);
+        setLocationOff(false);
+        setLocationReady(true);
         setCurrentPage(1);
         setAllVenues([]);
         setLocationValue(place.formatted_address);
@@ -191,6 +214,13 @@ const HomePage = () => {
         />
       </div>
 
+      {locationOff && !lat && (
+        <p className="text-sm text-[#C9C6D6] bg-[#1A0E2E] border border-[#2A2448] rounded-xl p-3">
+          Location is off, so all venues are shown. Search by venue name or
+          type your city above to see bars near you.
+        </p>
+      )}
+
       {/* 📦 Venue List */}
       {allVenues.map((item) => (
         <div
@@ -226,6 +256,17 @@ const HomePage = () => {
       ))}
 
       {isLoading && <PageLoader />}
+
+      {locationReady && !isLoading && venue && allVenues.length === 0 && (
+        <div className="text-center text-[#C9C6D6] py-10">
+          <p className="font-semibold text-white">No venues found</p>
+          <p className="text-sm mt-1">
+            {lat
+              ? "Try a bigger distance or search by venue name."
+              : "Try a different venue name."}
+          </p>
+        </div>
+      )}
     </div>
   );
 };

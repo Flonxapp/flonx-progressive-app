@@ -10,7 +10,28 @@ import PlayStoreIco from "@/components/icon/PlayStoreIco";
 import ScanIco from "@/components/icon/ScanIco";
 import SecureIco from "@/components/icon/SecureIco";
 import SupportIco from "@/components/icon/SupportIco";
+import Link from "next/link";
 import React from "react";
+
+// store links; the buttons show "Coming soon" until these are set
+const APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL || "";
+const PLAY_STORE_URL = process.env.NEXT_PUBLIC_PLAY_STORE_URL || "";
+
+const StoreButton = ({ href, icon, label }) =>
+  href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="w-full flex justify-center gap-3 items-center py-4 rounded-full bg-[#822CE7] font-semibold shadow-lg"
+    >
+      {icon} {label}
+    </a>
+  ) : (
+    <div className="w-full flex justify-center gap-3 items-center py-4 rounded-full bg-[#822CE7]/40 text-white/70 font-semibold">
+      {icon} {label} (coming soon)
+    </div>
+  );
 
 const HowWork = () => {
   return (
@@ -85,13 +106,16 @@ const HowWork = () => {
       </div>
 
       <div className="mt-8 space-y-4">
-        <div className="w-full flex justify-center gap-3 items-center py-4 rounded-full bg-[#822CE7] font-semibold shadow-lg">
-          <AppStore></AppStore> Download on the App Store
-        </div>
-
-        <button className="w-full flex justify-center gap-3 items-center py-4 rounded-full bg-[#822CE7] font-semibold shadow-lg">
-          <PlayStoreIco></PlayStoreIco> Get it on Google Play
-        </button>
+        <StoreButton
+          href={APP_STORE_URL}
+          icon={<AppStore></AppStore>}
+          label="Download on the App Store"
+        />
+        <StoreButton
+          href={PLAY_STORE_URL}
+          icon={<PlayStoreIco></PlayStoreIco>}
+          label="Get it on Google Play"
+        />
 
         <p className="text-center text-sm text-[#C9C6D6] mt-2">
           • Takes less than a minute to install
@@ -106,7 +130,7 @@ const HowWork = () => {
       <div className="mt-6  space-y-4 text-sm text-[#C9C6D6]">
         <p className="flex items-center gap-3"><SecureIco></SecureIco> Secure payments powered by Stripe</p>
         <p className="flex items-center gap-3"><SupportIco></SupportIco> Supports Apple Pay, Google Pay, and Cards</p>
-        <p className="flex items-center gap-3"><MarkTIco></MarkTIco> Supports Apple Pay, Google Pay, and Cards</p>
+        <p className="flex items-center gap-3"><MarkTIco></MarkTIco> No account needed to order</p>
       </div>
    </div>
 
@@ -123,9 +147,11 @@ const HowWork = () => {
           </p>
         </div>
 
-        <button className="mt-6 w-full py-3 rounded-full bg-[#822CE7] text-white font-semibold">
-          Continue in Browser →
-        </button>
+        <Link href="/">
+          <button className="mt-6 w-full py-3 rounded-full bg-[#822CE7] text-white font-semibold">
+            Continue in Browser →
+          </button>
+        </Link>
       </div>
     </div>
   );

@@ -55,8 +55,26 @@ const JoinNow = () => {
           </p>
         </div>
 
+        {/* Customers: order right here, no app or account needed */}
+        <div className="mt-10 rounded-3xl p-5 bg-gradient-to-br from-[#822CE7] to-[#BB82FF] shadow-xl">
+          <h4 className="font-semibold text-xl text-white">Want a drink?</h4>
+          <p className="mt-2 text-sm text-white/90">
+            Order right here in your browser. No app, no account, no sign-up.
+            Find your bar, pick your drinks and pay securely.
+          </p>
+          <Link href="/">
+            <button className="mt-5 w-full py-3 rounded-full bg-white text-[#822CE7] font-semibold shadow-lg hover:scale-[1.02] active:scale-95 transition">
+              Order Now in Browser →
+            </button>
+          </Link>
+        </div>
+
+        <h3 className="mt-12 text-center text-lg font-semibold">
+          For bartenders & bars
+        </h3>
+
         {/* Card 1 */}
-        <div className="mt-12 bg-gradient-to-br from-[#2A124B] to-[#1A0830] rounded-3xl p-3 shadow-xl border border-[#2A2448]">
+        <div className="mt-6 bg-gradient-to-br from-[#2A124B] to-[#1A0830] rounded-3xl p-3 shadow-xl border border-[#2A2448]">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#822CE7] to-[#BB82FF] flex items-center justify-center">
               <Glass></Glass>
