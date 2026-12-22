@@ -8,6 +8,7 @@ import { IoMdNotificationsOutline } from "react-icons/io";
 import { MdDeleteOutline, MdOutlineNotificationImportant } from "react-icons/md";
 import { useDeleteNotificationMutation, useGetNotificationQuery, useSeeAllNotificationsMutation } from "@/redux/Api/webmanageApi";
 import { toast } from "react-toastify";
+import AccountMenu from "./AccountMenu";
 
 export const Navbar = () => {
 const { data: notificationData } = useGetNotificationQuery();
@@ -42,7 +43,14 @@ const handleDeleteNotification = async (id) => {
       <div className="flex items-center justify-between px-3 md:px-12 py-4">
         {/* Left - Logo */}
         <Link href="/">
-          <Image src={logo} alt="Logo" width={120} height={40} priority />
+          <Image
+            src={logo}
+            alt="Logo"
+            width={120}
+            height={40}
+            priority
+            className="w-[92px] sm:w-[120px] h-auto"
+          />
         </Link>
 
         {/* Right Side */}
@@ -71,6 +79,8 @@ const handleDeleteNotification = async (id) => {
               Join Now
             </button>
           </Link>
+
+          <AccountMenu />
 
            <button
             onClick={() => setShowNotifications((prev) => !prev)}

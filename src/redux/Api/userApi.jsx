@@ -59,10 +59,35 @@ const useApi = baseApi.injectEndpoints({
         };
       },
     }),
+    // customer accounts
+    registerCustomer: builder.mutation({
+      query: (data) => ({
+        url: "/user/register-user",
+        method: "POST",
+        body: { ...data, role: "customer" },
+      }),
+    }),
+    verifyEmail: builder.mutation({
+      query: (data) => ({
+        url: "/user/verify-code",
+        method: "POST",
+        body: data,
+      }),
+    }),
+    resendVerifyEmail: builder.mutation({
+      query: (data) => ({
+        url: "/user/resend-verify-code",
+        method: "POST",
+        body: data,
+      }),
+    }),
   }),
 });
 
 export const {
+  useRegisterCustomerMutation,
+  useVerifyEmailMutation,
+  useResendVerifyEmailMutation,
   useLoginAdminMutation,
   useGetProfileQuery,
   useForgotPasswordMutation,

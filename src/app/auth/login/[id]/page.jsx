@@ -100,6 +100,7 @@ const [login, { isLoading }] = useLoginAdminMutation();
   const handleForgetPassword = () => {
   if (id) {
     localStorage.setItem("venueId", id);
+    localStorage.setItem("resetReturnTo", `/auth/login/${id}`);
   }
 };
   return (

@@ -8,9 +8,11 @@ import { useGetMyOrderQuery } from "@/redux/Api/stipApi";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useSessionRole } from "@/lib/useSession";
 
 const MyOrder = () => {
   const [status, setStatus] = useState("CURRENT_ORDER");
+  const role = useSessionRole();
 
   const {
     data: myOrder,
@@ -35,6 +37,29 @@ const MyOrder = () => {
         <h1 className="text-[16px] italic">My Order</h1>
         <div></div>
       </div>
+
+      {role === "guest" && (
+        <div className="rounded-2xl border border-[#2A2448] bg-[#1A0E2E] p-4">
+          <p className="text-sm text-[#C9C6D6]">
+            Guest orders are saved on this device only. Create a free account
+            to keep them and see them anywhere.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <Link
+              href="/auth/sign-up?next=/myOrder"
+              className="flex-1 text-center rounded-full py-2 text-sm font-semibold text-white bg-gradient-to-tr from-[#822CE7] to-[#BB82FF]"
+            >
+              Create account
+            </Link>
+            <Link
+              href="/auth/sign-in?next=/myOrder"
+              className="flex-1 text-center rounded-full py-2 text-sm font-semibold text-[#BB82FF] border border-[#822CE7]"
+            >
+              Sign in
+            </Link>
+          </div>
+        </div>
+      )}
 
       {/* Status */}
       <div className="flex gap-3 mt-6 overflow-x-auto">

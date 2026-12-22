@@ -9,7 +9,7 @@ export const API_BASE = `${API_URL}/api/v1`;
 const KEYS = {
   access: "accessToken",
   refresh: "refreshToken",
-  role: "authRole", // "guest" | "bartender"
+  role: "authRole", // "guest" | "customer" | "bartender"
   deviceId: "deviceId",
   guestSecret: "guestSecret",
 };
@@ -26,16 +26,36 @@ const write = (key, value) => {
 export const getAccessToken = () => read(KEYS.access);
 export const getAuthRole = () => read(KEYS.role);
 
+// UI (navbar etc.) listens for this to follow sign-in / sign-out
+export const SESSION_EVENT = "flonx:session";
+const notify = () => {
+  if (isBrowser()) window.dispatchEvent(new Event(SESSION_EVENT));
+};
+
 export const saveSession = ({ accessToken, refreshToken, role }) => {
   write(KEYS.access, accessToken);
   write(KEYS.refresh, refreshToken);
   write(KEYS.role, role);
+  notify();
 };
 
 export const clearSession = () => {
   write(KEYS.access, null);
   write(KEYS.refresh, null);
   write(KEYS.role, null);
+  notify();
+};
+
+// seconds until the access token expires (0 if unknown or expired)
+const secondsLeft = (token) => {
+  try {
+    const payload = JSON.parse(
+      atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
+    );
+    return Math.max(0, payload.exp - Date.now() / 1000);
+  } catch {
+    return 0;
+  }
 };
 
 const post = async (path, body) => {
@@ -113,6 +133,30 @@ export const renewSession = () => {
     renewInFlight = null;
   });
   return renewInFlight;
+};
+
+// Refresh the access token if it is about to expire. Used before sign-up, so
+// the server can see which guest the new account comes from.
+export const ensureFreshToken = async () => {
+  const token = getAccessToken();
+  if (!token) return ensureSession();
+  if (secondsLeft(token) > 60) return true;
+  return renewSession();
+};
+
+// Sign a customer out and continue as this device's guest.
+export const signOutToGuest = async () => {
+  const token = getAccessToken();
+  if (token) {
+    // best effort: the session is cleared locally either way
+    await fetch(`${API_BASE}/auth/logout`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: token },
+      body: "{}",
+    }).catch(() => {});
+  }
+  clearSession();
+  return loginAsGuest();
 };
 
 // Make sure a customer (guest) session exists, e.g. when a visitor lands

@@ -42,8 +42,16 @@ const ResetPass = () => {
 
       toast.success(response?.message || "Password reset successful!");
 
-      // ✅ safe redirect
-      router.push(venueId ? `/auth/login/${venueId}` : "/auth/login");
+      // back to the sign-in page the flow started from
+      const returnTo = localStorage.getItem("resetReturnTo");
+      localStorage.removeItem("resetReturnTo");
+      router.push(
+        returnTo?.startsWith("/")
+          ? returnTo
+          : venueId
+            ? `/auth/login/${venueId}`
+            : "/auth/sign-in",
+      );
 
     } catch (error) {
       toast.error(error?.data?.message || "Failed to reset password.");
