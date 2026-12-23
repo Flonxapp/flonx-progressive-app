@@ -18,7 +18,7 @@ import {
   useGetCustomerSavePaymentQuery,
 } from "@/redux/Api/stipApi";
 import { useRouter } from "next/navigation";
-import { PageLoader } from "../Loading";
+import { CardListSkeleton } from "../skeletons";
 import NoData from "../NoData";
 import { paymentResultPath } from "@/lib/stripe";
 export default function CheckoutPage() {
@@ -38,7 +38,18 @@ export default function CheckoutPage() {
     delete: new Set(),
   });
 
-  if (isLoading) return <PageLoader />;
+  if (isLoading) {
+    return (
+      <div className="px-3">
+        <div className="flex items-center justify-between relative pt-6 pb-6">
+          <Navigate />
+          <h1 className="text-[16px] italic">Checkout</h1>
+          <div></div>
+        </div>
+        <CardListSkeleton variant="cart" count={2} label="Loading your cart…" />
+      </div>
+    );
+  }
 
   const isLoadingAction = (productId, action) =>
     loadingStates[action].has(productId);

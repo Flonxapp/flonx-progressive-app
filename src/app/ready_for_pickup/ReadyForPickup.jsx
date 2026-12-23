@@ -6,13 +6,13 @@ import {
   useGetSingleOrderQuery,
   useUpdateOrderStatusMutation,
 } from "@/redux/Api/stipApi";
-import { PageLoader } from "@/components/Loading";
+import { DetailSkeleton } from "@/components/skeletons";
 
 const ReadyForPickup = () => {
   const { id } = useParams();
   const router = useRouter();
 
-  const { data: singleOrder } = useGetSingleOrderQuery(
+  const { data: singleOrder, isLoading: isOrderLoading } = useGetSingleOrderQuery(
     { id },
     { pollingInterval: 10000, skipPollingIfUnfocused: true },
   );
@@ -22,7 +22,9 @@ const [isLoading, setIsLoading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const sliderRef = useRef(null);
 
-  if (isLoading) return <PageLoader></PageLoader>;
+  if (isOrderLoading) {
+    return <DetailSkeleton variant="pickup" label="Loading order…" />;
+  }
 
   const order = singleOrder?.data;
 const color = order?.colorCode || "#F97316";
@@ -43,6 +45,8 @@ const color = order?.colorCode || "#F97316";
 
   // 👉 End handle
   const handleEnd = async () => {
+  // the slider stays mounted while confirming, so ignore further release events
+  if (isLoading) return;
   setDragging(false);
 
   const rect = sliderRef.current.getBoundingClientRect();

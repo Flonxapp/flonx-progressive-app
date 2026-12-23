@@ -1,10 +1,11 @@
 import { Suspense } from "react";
+import { DetailSkeleton } from "@/components/skeletons";
 
 import PaymentSuccess from "./PaymentSuccess";
 
 export default function Page() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<DetailSkeleton variant="result" label="Checking payment…" />}>
       <PaymentSuccess/>
     </Suspense>
   );

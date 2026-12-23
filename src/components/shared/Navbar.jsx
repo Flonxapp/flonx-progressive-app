@@ -9,9 +9,10 @@ import { MdDeleteOutline, MdOutlineNotificationImportant } from "react-icons/md"
 import { useDeleteNotificationMutation, useGetNotificationQuery, useSeeAllNotificationsMutation } from "@/redux/Api/webmanageApi";
 import { toast } from "react-toastify";
 import AccountMenu from "./AccountMenu";
+import { ListSkeleton } from "../skeletons";
 
 export const Navbar = () => {
-const { data: notificationData } = useGetNotificationQuery();
+const { data: notificationData, isLoading } = useGetNotificationQuery();
 const [deleteNotification] = useDeleteNotificationMutation();
   const [allSeeNotification]  = useSeeAllNotificationsMutation();
   const [showNotifications, setShowNotifications] = useState(false);
@@ -123,7 +124,9 @@ const handleDeleteNotification = async (id) => {
 
     {/* Body */}
     <div className="max-h-[450px] overflow-y-auto">
-      {notifications.length > 0 ? (
+      {isLoading ? (
+        <ListSkeleton label="Loading notifications…" />
+      ) : notifications.length > 0 ? (
         notifications.map((item) => (
           <div
             key={item._id}

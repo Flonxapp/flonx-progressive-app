@@ -1,11 +1,12 @@
 import { Suspense } from "react";
+import { FormSkeleton } from "@/components/skeletons";
 
 
 import ResetPass from "./ResetPass";
 
 export default function Page() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<FormSkeleton fields={2} />}>
       <ResetPass/>
     </Suspense>
   );

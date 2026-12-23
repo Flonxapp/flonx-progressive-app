@@ -3,12 +3,26 @@ import Image from "next/image";
 import Navigate from "@/components/shared/Navigate";
 import { useGetSingleVenueQuery } from "@/redux/Api/venueApi";
 import { useParams } from "next/navigation";
+import { DetailSkeleton } from "@/components/skeletons";
 
 const Page = () => {
   const { id } = useParams();
-  const { data: getSingleVenue } = useGetSingleVenueQuery({ id });
+  const { data: getSingleVenue, isLoading } = useGetSingleVenueQuery({ id });
 
   const venue = getSingleVenue?.data;
+
+  if (isLoading) {
+    return (
+      <div className="px-4 pt-6 pb-11">
+        <div className="flex justify-between">
+          <Navigate />
+          <h1 className="text-[16px] italic">Shop Details</h1>
+          <div></div>
+        </div>
+        <DetailSkeleton variant="info" label="Loading shop details…" />
+      </div>
+    );
+  }
 
   return (
     <div className="px-4 pt-6 pb-11">

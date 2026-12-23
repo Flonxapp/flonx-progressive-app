@@ -7,7 +7,7 @@ import ItemIco from "@/components/icon/ItemIco";
 import { useParams } from "next/navigation";
 import { useAddToCartMutation, useGetSingleProductQuery } from "@/redux/Api/venueApi";
 import { toast } from "react-toastify";
-import { PageLoader } from "@/components/Loading";
+import { DetailSkeleton } from "@/components/skeletons";
 
 const ItemDetails = () => {
   const { id } = useParams();
@@ -36,7 +36,18 @@ const ItemDetails = () => {
     }
   };
 
-  if (isLoading) return <PageLoader></PageLoader>;
+  if (isLoading) {
+    return (
+      <div>
+        <div className="flex items-center justify-between pt-6 pb-4 px-3">
+          <Navigate />
+          <h1 className="text-[16px] italic">Item Details</h1>
+          <div />
+        </div>
+        <DetailSkeleton variant="item" label="Loading item…" />
+      </div>
+    );
+  }
 
   return (
     <div>

@@ -1,9 +1,9 @@
 "use client";
 
 import LeftArray from "@/components/icon/LeftArray";
-import { PageLoader } from "@/components/Loading";
 import NoData from "@/components/NoData";
 import Navigate from "@/components/shared/Navigate";
+import { CardListSkeleton } from "@/components/skeletons";
 import { useGetMyOrderQuery } from "@/redux/Api/stipApi";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,13 +16,14 @@ const MyOrder = () => {
 
   const {
     data: myOrder,
-    isLoading,
+    currentData,
     isFetching,
   } = useGetMyOrderQuery(
     { status },
     { pollingInterval: 15000, skipPollingIfUnfocused: true },
   );
-  if (isLoading) return <PageLoader />;
+  // skeleton only while the selected tab has nothing yet; polling keeps the list
+  const isListLoading = isFetching && !currentData;
 
   return (
     <div className="px-3">
@@ -86,8 +87,12 @@ const MyOrder = () => {
         </button>
       </div>
 
-      {isFetching ? (
-        <PageLoader />
+      {isListLoading ? (
+        <CardListSkeleton
+          variant="order"
+          className="space-y-4 mt-4"
+          label="Loading orders…"
+        />
       ) : (
         <>
           {/* Orders */}

@@ -8,7 +8,7 @@ import {
   useCancelOrderMutation,
   useGetSingleOrderQuery,
 } from "@/redux/Api/stipApi";
-import { PageLoader } from "@/components/Loading";
+import { DetailSkeleton } from "@/components/skeletons";
 import { handleDeleteConfirm } from "@/components/ConfirmDelete";
 import { toast } from "react-toastify";
 
@@ -27,7 +27,18 @@ const SingleOrder = () => {
   );
   const [cancelOrder, { isLoading: isCancelling }] = useCancelOrderMutation();
 
-  if (isLoading) return <PageLoader></PageLoader>;
+  if (isLoading) {
+    return (
+      <div className="px-3">
+        <div className="flex items-center justify-between relative pt-6 pb-6">
+          <Navigate />
+          <h1 className="text-[16px] italic">My Order</h1>
+          <div></div>
+        </div>
+        <DetailSkeleton variant="order" label="Loading order…" />
+      </div>
+    );
+  }
 
   const order = singleOrder?.data;
   const orderColor = order?.colorCode || "#F97316";

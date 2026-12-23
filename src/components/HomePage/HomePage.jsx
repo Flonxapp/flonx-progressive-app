@@ -12,7 +12,7 @@ import {
   useJsApiLoader,
 } from '@react-google-maps/api';
 
-import { PageLoader } from "../Loading";
+import { CardListSkeleton } from "../skeletons";
 
 const HomePage = () => {
   const [locationValue, setLocationValue] = useState("");
@@ -34,10 +34,16 @@ const HomePage = () => {
 
   const currentLocationRef = useRef({ lat: null, lng: null, address: "" });
 
-  const { data: venue, isLoading } = useGetVenueQuery(
+  const { data: venue, isLoading, isFetching } = useGetVenueQuery(
     { searchTerm, page: currentPage, limit: pageSize, lat, lng, maxDistance },
     { skip: !locationReady }
   );
+
+  // nothing to show yet: waiting for the location or for the first page
+  const isListLoading =
+    allVenues.length === 0 &&
+    (!locationReady || isFetching || venue?.data?.result?.length > 0);
+  const isLoadingMore = isFetching && currentPage > 1 && allVenues.length > 0;
 
   const { isLoaded } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
@@ -255,9 +261,14 @@ const HomePage = () => {
         </div>
       ))}
 
-      {isLoading && <PageLoader />}
+      {isListLoading && (
+        <CardListSkeleton variant="venue" count={4} label="Loading venues…" />
+      )}
+      {isLoadingMore && (
+        <CardListSkeleton variant="venue" count={1} label="Loading more venues…" />
+      )}
 
-      {locationReady && !isLoading && venue && allVenues.length === 0 && (
+      {!isListLoading && venue && allVenues.length === 0 && (
         <div className="text-center text-[#C9C6D6] py-10">
           <p className="font-semibold text-white">No venues found</p>
           <p className="text-sm mt-1">

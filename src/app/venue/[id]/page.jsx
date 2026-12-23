@@ -18,7 +18,11 @@ import { Navbar } from "@/components/shared/Navbar";
 import { useGetCategoryQuery } from "@/redux/Api/categoryApi";
 import { Input, Spin } from "antd";
 import { toast } from "react-toastify";
-import { PageLoader } from "@/components/Loading";
+import {
+  CardListSkeleton,
+  CategoryTabsSkeleton,
+  MenuSkeleton,
+} from "@/components/skeletons";
 import NoData from "@/components/NoData";
 
 export default function Venue() {
@@ -94,9 +98,7 @@ useEffect(() => {
 
   // ================= VENUE LOADING =================
   if (isVenueLoading) {
-    return (
-     <PageLoader></PageLoader>
-    );
+    return <MenuSkeleton />;
   }
 
   // ================= FIRST PAGE PRODUCTS LOADING =================
@@ -156,9 +158,7 @@ useEffect(() => {
 
       {/* 🧠 CATEGORY */}
       {isCategoryLoading ? (
-      
-          <PageLoader></PageLoader>
-       
+        <CategoryTabsSkeleton />
       ) : (
         <div className="flex gap-3 mt-6 overflow-x-auto whitespace-nowrap">
           <button
@@ -193,7 +193,7 @@ useEffect(() => {
 
         {/* FIRST PAGE LOADING */}
         {isFirstLoad ? (
-         <PageLoader></PageLoader>
+          <CardListSkeleton variant="product" count={4} label="Loading products…" />
         ) : (
           <>
             {/* NO DATA */}
@@ -246,7 +246,7 @@ useEffect(() => {
 
             {/* LOAD MORE SPINNER (pagination) */}
             {isProductsFetching && currentPage > 1 && (
-             <PageLoader></PageLoader>
+              <CardListSkeleton variant="product" count={1} label="Loading more products…" />
             )}
           </>
         )}

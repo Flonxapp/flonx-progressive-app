@@ -126,3 +126,24 @@ li{
 .ant-pagination-item-active > a {
   color: white !important; /* Ensure active text color is white */
 }
+
+/* Loading skeleton shimmer */
+@keyframes flonx-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.flonx-shimmer {
+  animation: flonx-shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flonx-shimmer {
+    animation: none;
+    display: none;
+  }
+}

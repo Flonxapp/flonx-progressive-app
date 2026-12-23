@@ -1,0 +1,37 @@
+import { Skeleton, SkeletonRegion } from "./Skeleton";
+import { CardListSkeleton } from "./CardListSkeleton";
+
+const Tabs = () => (
+  <div className="flex gap-3 mt-6 overflow-hidden">
+    {["w-16", "w-24", "w-20", "w-24"].map((width, i) => (
+      <Skeleton key={i} className={`h-10 shrink-0 ${width}`} rounded="rounded-full" />
+    ))}
+  </div>
+);
+
+export const CategoryTabsSkeleton = ({ label = "Loading categories…" }) => (
+  <SkeletonRegion label={label}>
+    <Tabs />
+  </SkeletonRegion>
+);
+
+// Whole venue page: venue card, search, category tabs and products.
+export const MenuSkeleton = ({ label = "Loading menu…" }) => (
+  <div className="pt-16 px-3 pb-40">
+    <SkeletonRegion label={label}>
+      <div className="mt-6 bg-[#1A0E2E] rounded-2xl p-4 border border-[#2A2448]">
+        <div className="flex items-center gap-4">
+          <Skeleton className="w-[70px] h-[70px] shrink-0" rounded="rounded-2xl" />
+          <div className="flex-1 space-y-2">
+            <Skeleton className="h-5 w-1/2" />
+            <Skeleton className="h-4 w-16" />
+            <Skeleton className="h-3 w-3/4" />
+          </div>
+        </div>
+      </div>
+      <Skeleton className="h-10 w-full mt-4" />
+      <Tabs />
+    </SkeletonRegion>
+    <CardListSkeleton variant="product" count={4} className="mt-6 space-y-4" />
+  </div>
+);

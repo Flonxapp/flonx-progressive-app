@@ -14,7 +14,7 @@ import {
 } from "@/redux/Api/stipApi";
 import { Spin } from "antd";
 import { toast } from "react-toastify";
-import { PageLoader } from "@/components/Loading";
+import { CardListSkeleton, ShiftSkeleton } from "@/components/skeletons";
 import NoData from "@/components/NoData";
 import { useGetProfileQuery } from "@/redux/Api/userApi";
 
@@ -121,7 +121,7 @@ const Page = () => {
   };
 
   if (isShiftLoading) {
-    return <PageLoader />;
+    return <ShiftSkeleton />;
   }
 
   return (
@@ -230,7 +230,12 @@ const Page = () => {
 
           {/* ORDER LOADING */}
           {isOrderLoading ? (
-            <PageLoader />
+            <CardListSkeleton
+              variant="ticket"
+              count={2}
+              className=""
+              label="Loading orders…"
+            />
           ) : (
             <>
               {orders.length === 0 && <NoData />}

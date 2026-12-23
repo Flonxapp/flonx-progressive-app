@@ -6,14 +6,25 @@ import { useParams } from "next/navigation";
 import Image from "next/image";
 import React from "react";
 import Link from "next/link";
-import { PageLoader } from "@/components/Loading";
+import { DetailSkeleton } from "@/components/skeletons";
 
 const PastOrderDetails = () => {
   const { id } = useParams();
   const { data: singleOrder, isLoading } = useGetSingleOrderQuery({ id });
   const order = singleOrder?.data;
 
-  if (isLoading) return <PageLoader></PageLoader>;
+  if (isLoading) {
+    return (
+      <div className="px-3  bg-[#0F0B1F] text-white">
+        <div className="flex items-center justify-between relative pt-6 pb-6">
+          <Navigate />
+          <h1 className="text-[16px] italic">My Order</h1>
+          <div></div>
+        </div>
+        <DetailSkeleton variant="receipt" label="Loading order…" />
+      </div>
+    );
+  }
 
   return (
     <div className="px-3  bg-[#0F0B1F] text-white">

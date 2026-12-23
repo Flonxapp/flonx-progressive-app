@@ -4,9 +4,10 @@ import Navigate from "@/components/shared/Navigate";
 import Image from "next/image";
 import { useGetCurrentShiftQuery } from "@/redux/Api/venueApi";
 import NoData from "@/components/NoData";
+import { DetailSkeleton } from "@/components/skeletons";
 
 const Page = () => {
-  const { data: currentShiftData } = useGetCurrentShiftQuery();
+  const { data: currentShiftData, isLoading } = useGetCurrentShiftQuery();
 
   const shift =
     currentShiftData?.data?.currentShift ||
@@ -24,7 +25,10 @@ const Page = () => {
       </div>
 
       {/* NO DATA */}
-      {!venue && (
+      {isLoading && (
+        <DetailSkeleton variant="info" label="Loading venue details…" />
+      )}
+      {!isLoading && !venue && (
       <NoData></NoData>
       )}
 
