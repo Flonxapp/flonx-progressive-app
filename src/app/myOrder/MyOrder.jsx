@@ -5,28 +5,34 @@ import NoData from "@/components/NoData";
 import Navigate from "@/components/shared/Navigate";
 import { CardListSkeleton } from "@/components/skeletons";
 import { useGetMyOrderQuery } from "@/redux/Api/stipApi";
+import LoadMore from "@/components/shared/LoadMore";
+import { useGrowingList } from "@/lib/useGrowingList";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useSessionRole } from "@/lib/useSession";
 
+const STATUS_LABEL = {
+  QUEUED: "Queued",
+  IN_PROGRESS: "In progress",
+  READY_FOR_PIC: "Ready for pickup",
+  PICKED: "Picked up",
+  CANCELLED: "Cancelled",
+};
+
 const MyOrder = () => {
   const [status, setStatus] = useState("CURRENT_ORDER");
   const role = useSessionRole();
 
-  const {
-    data: myOrder,
-    currentData,
-    isFetching,
-  } = useGetMyOrderQuery(
+  // skeleton only while the selected tab has nothing yet; polling keeps the list
+  const orders = useGrowingList(
+    useGetMyOrderQuery,
     { status },
     { pollingInterval: 15000, skipPollingIfUnfocused: true },
   );
-  // skeleton only while the selected tab has nothing yet; polling keeps the list
-  const isListLoading = isFetching && !currentData;
 
   return (
-    <div className="px-3">
+    <div className="px-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       {/* Header */}
       <div className="flex items-center justify-between relative pt-6 pb-6">
         <Link href={"/"}>
@@ -36,7 +42,7 @@ const MyOrder = () => {
           </button>
         </Link>
         <h1 className="text-[16px] italic">My Order</h1>
-        <div></div>
+        <div className="w-10"></div>
       </div>
 
       {role === "guest" && (
@@ -48,13 +54,13 @@ const MyOrder = () => {
           <div className="mt-3 flex gap-2">
             <Link
               href="/auth/sign-up?next=/myOrder"
-              className="flex-1 text-center rounded-full py-2 text-sm font-semibold text-white bg-gradient-to-tr from-[#822CE7] to-[#BB82FF]"
+              className="flex-1 whitespace-nowrap text-center rounded-full py-2.5 px-2 text-sm font-semibold text-white bg-gradient-to-tr from-[#822CE7] to-[#BB82FF]"
             >
               Create account
             </Link>
             <Link
               href="/auth/sign-in?next=/myOrder"
-              className="flex-1 text-center rounded-full py-2 text-sm font-semibold text-[#BB82FF] border border-[#822CE7]"
+              className="flex-1 whitespace-nowrap text-center rounded-full py-2.5 px-2 text-sm font-semibold text-[#BB82FF] border border-[#822CE7]"
             >
               Sign in
             </Link>
@@ -63,9 +69,9 @@ const MyOrder = () => {
       )}
 
       {/* Status */}
-      <div className="flex gap-3 mt-6 overflow-x-auto">
+      <div className="flex gap-2 mt-4">
         <button
-          className={`px-5 w-full py-2 rounded-full ${
+          className={`flex-1 whitespace-nowrap px-2 py-2.5 text-sm rounded-full ${
             status === "CURRENT_ORDER"
               ? "bg-purple-600 text-white"
               : "bg-[#1A0830] text-white border border-[#2A2448]"
@@ -76,7 +82,7 @@ const MyOrder = () => {
         </button>
 
         <button
-          className={`px-5 w-full py-2 rounded-full ${
+          className={`flex-1 whitespace-nowrap px-2 py-2.5 text-sm rounded-full ${
             status === "PAST_ORDER"
               ? "bg-purple-600 text-white"
               : "bg-[#1A0830] text-white border border-[#2A2448]"
@@ -87,7 +93,7 @@ const MyOrder = () => {
         </button>
       </div>
 
-      {isListLoading ? (
+      {orders.isFirstLoading ? (
         <CardListSkeleton
           variant="order"
           className="space-y-4 mt-4"
@@ -97,7 +103,7 @@ const MyOrder = () => {
         <>
           {/* Orders */}
           <div className="space-y-4 mt-4">
-            {myOrder?.data?.result?.map((order) => {
+            {orders.items.map((order) => {
               const redirectPath =
                 order?.status === "READY_FOR_PIC"
                   ? `/ready_for_pickup/${order?._id}`
@@ -114,8 +120,8 @@ const MyOrder = () => {
                 >
                   <Link href={redirectPath}>
                     {/* Top */}
-                    <div className="flex justify-between items-center mb-3">
-                      <div>
+                    <div className="flex justify-between items-start gap-3 mb-3">
+                      <div className="min-w-0">
                         <h2 className="text-white font-semibold">
                           Order #{order.orderCode}
                         </h2>
@@ -124,13 +130,13 @@ const MyOrder = () => {
                         </p>
                       </div>
                       <span
-                        className="px-3 py-1 rounded-full text-sm"
+                        className="shrink-0 whitespace-nowrap px-3 py-1 rounded-full text-xs sm:text-sm"
                         style={{
                           backgroundColor: `${color}1A`,
                           color: color,
                         }}
                       >
-                        • {order.status}
+                        • {STATUS_LABEL[order.status] || order.status}
                       </span>
                     </div>
 
@@ -143,9 +149,9 @@ const MyOrder = () => {
                             alt={item?.product?.name || "product"}
                             width={50}
                             height={50}
-                            className="rounded-lg"
+                            className="w-[50px] h-[50px] shrink-0 object-cover rounded-lg"
                           />
-                          <div className="flex-1">
+                          <div className="flex-1 min-w-0">
                             <p className="text-white text-sm">
                               {item?.product?.name}
                             </p>
@@ -154,7 +160,7 @@ const MyOrder = () => {
                             </p>
                           </div>
                           <p className="text-white font-semibold">
-                            ${item?.price * item?.quantity}
+                            ${(item?.price * item?.quantity).toFixed(2)}
                           </p>
                         </div>
                       ))}
@@ -166,7 +172,7 @@ const MyOrder = () => {
                         Total Items: {order.totalQuantity}
                       </p>
                       <p className="text-white font-bold">
-                        ${order.totalPrice}
+                        ${Number(order.totalPrice || 0).toFixed(2)}
                       </p>
                     </div>
                   </Link>
@@ -176,7 +182,11 @@ const MyOrder = () => {
           </div>
 
           {/* Empty State */}
-          {!myOrder?.data?.result?.length && <NoData />}
+          {orders.isLoaded && orders.items.length === 0 && <NoData />}
+
+          <div className="mt-4">
+            <LoadMore list={orders} variant="order" label="Loading more orders…" />
+          </div>
         </>
       )}
     </div>

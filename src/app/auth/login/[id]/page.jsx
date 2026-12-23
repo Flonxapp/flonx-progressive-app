@@ -104,26 +104,26 @@ const [login, { isLoading }] = useLoginAdminMutation();
   }
 };
   return (
-    <div className="flex container m-auto bg-[#0F0B1A] justify-center items-center min-h-screen px-4 lg:px-0">
+    <div className="flex container m-auto bg-[#0F0B1A] justify-center items-center min-h-page px-4 py-6 lg:px-0">
       <div className="w-full">
         {/* Shop Card */}
         <div className="bg-[#1A0E2E] border p-2 border-[#2A2448] rounded-2xl mb-6">
           <Link href={`/shopDetails/${id}`}>
-            <div className="flex justify-between items-center">
-              <div className="flex items-center gap-4">
+            <div className="flex justify-between items-center gap-3 pr-2">
+              <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                 <Image
-                  className="w-[70px] h-[70px] object-cover rounded-2xl"
+                  className="w-[70px] h-[70px] shrink-0 object-cover rounded-2xl"
                   src={venue?.logo || Image1}
                   alt="Logo"
                   width={400}
                   height={400}
                 />
-                <div className="space-y-2">
+                <div className="min-w-0 space-y-1.5">
                   <h2 className="text-[17px] text-white font-semibold">
                     {venue?.name || "Shop Name"}
                   </h2>
                   <p className="text-gray-400 text-[12px] flex gap-1 items-center">
-                    <LocationIco /> {venue?.address || "No address found"}
+                    <LocationIco /> <span className="min-w-0 line-clamp-2">{venue?.address || "No address found"}</span>
                   </p>
                 </div>
               </div>
@@ -151,7 +151,7 @@ const [login, { isLoading }] = useLoginAdminMutation();
               name="email"
               value={formValues.email}
               onChange={handleChange}
-              className="w-full px-3 py-2 bg-[#1D1733] border border-[#2A2448] text-white rounded-lg"
+              className="w-full px-3 py-3 bg-[#1D1733] border border-[#2A2448] text-white rounded-lg"
               required
             />
           </div>
@@ -165,13 +165,14 @@ const [login, { isLoading }] = useLoginAdminMutation();
                 name="password"
                 value={formValues.password}
                 onChange={handleChange}
-                className="w-full px-3 py-2 bg-[#1D1733] border border-[#2A2448] text-white rounded-lg"
+                className="w-full px-3 py-3 bg-[#1D1733] border border-[#2A2448] text-white rounded-lg"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+                aria-label="Show or hide password"
+                className="absolute right-0 top-0 h-full px-4 text-gray-400"
               >
                 {showPassword ? <FaRegEye /> : <FaEyeSlash />}
               </button>
@@ -179,7 +180,7 @@ const [login, { isLoading }] = useLoginAdminMutation();
           </div>
 
           {/* Remember */}
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="flex items-center gap-2 text-gray-400">
               <input
                 type="checkbox"
@@ -193,7 +194,7 @@ const [login, { isLoading }] = useLoginAdminMutation();
             <Link
   href={`/auth/forget-password`}
   onClick={handleForgetPassword}
-  className="text-sm text-[#9D5BFF]"
+  className="py-2 text-sm text-[#9D5BFF]"
 >
   Forget password?
 </Link>

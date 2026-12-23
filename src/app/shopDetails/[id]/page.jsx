@@ -14,10 +14,10 @@ const Page = () => {
   if (isLoading) {
     return (
       <div className="px-4 pt-6 pb-11">
-        <div className="flex justify-between">
+        <div className="flex items-center justify-between">
           <Navigate />
           <h1 className="text-[16px] italic">Shop Details</h1>
-          <div></div>
+          <div className="w-10"></div>
         </div>
         <DetailSkeleton variant="info" label="Loading shop details…" />
       </div>
@@ -27,10 +27,10 @@ const Page = () => {
   return (
     <div className="px-4 pt-6 pb-11">
       {/* Header */}
-      <div className="flex justify-between">
+      <div className="flex items-center justify-between">
         <Navigate />
         <h1 className="text-[16px] italic">Shop Details</h1>
-        <div></div>
+        <div className="w-10"></div>
       </div>
  {/* Logo */}
       <div className="flex justify-center py-4">

@@ -29,6 +29,8 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
+  // use the whole screen on phones with a notch; see the safe-area paddings
+  viewportFit: "cover",
   themeColor: "#0F0B1A",
 };
 
@@ -45,10 +47,10 @@ export default function RootLayout({ children }) {
       </head>
 
       <body
-        className={`${style.variable} antialiased bg-[#0F0B1A] text-white min-h-screen w-full`}
+        className={`${style.variable} antialiased bg-[#0F0B1A] text-white min-h-dvh w-full`}
       >
         <ReduxProvider>
-          <div className="font-style min-h-screen w-full bg-[#0F0B1A]">
+          <div className="font-style min-h-dvh w-full bg-[#0F0B1A]">
             <ToastContainer
               position="top-center"
               autoClose={3000}

@@ -15,6 +15,8 @@ import {
 import { Spin } from "antd";
 import { toast } from "react-toastify";
 import { CardListSkeleton, ShiftSkeleton } from "@/components/skeletons";
+import LoadMore from "@/components/shared/LoadMore";
+import { useGrowingList } from "@/lib/useGrowingList";
 import NoData from "@/components/NoData";
 import { useGetProfileQuery } from "@/redux/Api/userApi";
 
@@ -31,14 +33,21 @@ const Page = () => {
 
   const [activeTab, setActiveTab] = useState("QUEUED");
 
-  const { data: myOrder, refetch, isLoading: isOrderLoading } = useGetMyOrderQuery(
+  // the newest order comes first, so a short page would hide the customers who
+  // have waited longest
+  const orderList = useGrowingList(
+    useGetMyOrderQuery,
     { status: activeTab },
-    { skip: !shiftId, pollingInterval: 8000, skipPollingIfUnfocused: true },
+    {
+      pageSize: 50,
+      skip: !shiftId,
+      pollingInterval: 8000,
+      skipPollingIfUnfocused: true,
+    },
   );
+  const { items: orders, refetch } = orderList;
   const [updateStatus] = useUpdateStatusMutation();
   const [markUnavail] = useMarkUnavailableMutation();
-
-  const orders = myOrder?.data?.result || [];
 
   // ================= HANDLERS =================
 
@@ -129,14 +138,14 @@ const Page = () => {
       <Navbar />
 
       {/* HEADER */}
-      <div className="flex items-center justify-between pt-24 pb-6">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between gap-2 pt-[92px] pb-5">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
           <Navigate />
           <h2 className="text-[16px] italic">Shifts Details</h2>
         </div>
 
         <Link href={"/venueDetails"}>
-          <button className="border flex gap-2 border-[#822CE7] text-[#822CE7] px-4 py-2 rounded-full text-sm">
+          <button className="flex items-center whitespace-nowrap border gap-2 border-[#822CE7] text-[#BB82FF] px-3 sm:px-4 py-2 rounded-full text-sm">
             <ShopDetailsIco /> Venue Details
           </button>
         </Link>
@@ -144,21 +153,21 @@ const Page = () => {
 
       {/* SHIFT CARD */}
    {currentShift ? (
-  <div className="bg-gradient-to-r from-[#1A0E2E] to-[#241046] p-4 rounded-2xl mb-6 flex justify-between items-center">
-    <div className="flex gap-3">
+  <div className="bg-gradient-to-r from-[#1A0E2E] to-[#241046] p-4 rounded-2xl mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+    <div className="flex min-w-0 gap-3">
       <img
-        className="w-[70px] h-[70px] object-cover rounded-2xl"
-        src={currentShift?.venue?.logo}
+        className="w-[60px] h-[60px] sm:w-[70px] sm:h-[70px] shrink-0 object-cover rounded-2xl"
+        src={currentShift?.venue?.logo || "/img/default.png"}
         alt=""
       />
 
-      <div>
-        <h3 className="font-semibold text-[18px]">
+      <div className="min-w-0">
+        <h3 className="font-semibold text-[17px] leading-snug line-clamp-2">
           {currentShift?.venue?.name}
         </h3>
 
         <p className="text-[#C9C6D6] text-[12px] flex gap-1 items-center">
-          <LocationIco /> {currentShift?.venue?.address}
+          <LocationIco /> <span className="min-w-0 line-clamp-2">{currentShift?.venue?.address}</span>
         </p>
 
         <p className="text-[#C9C6D6] text-[12px] flex gap-1 items-center">
@@ -168,7 +177,7 @@ const Page = () => {
       </div>
     </div>
 
-    <div className="text-right text-sm">
+    <div className="flex shrink-0 justify-between border-t border-white/10 pt-3 text-sm sm:block sm:border-0 sm:pt-0 sm:text-right">
       <p>Shift Rate</p>
       <p className="font-semibold">${currentShift?.shiftRate}</p>
     </div>
@@ -206,7 +215,7 @@ const Page = () => {
       {currentShift && (
         <>
           {/* TABS */}
-          <div className="flex gap-3 mb-6 overflow-x-auto px-1 whitespace-nowrap">
+          <div className="no-scrollbar -mx-3 flex gap-2 mb-5 overflow-x-auto px-3 whitespace-nowrap">
             {[
               { label: "Queued", value: "QUEUED" },
               { label: "In Progress", value: "IN_PROGRESS" },
@@ -217,7 +226,7 @@ const Page = () => {
               <button
                 key={tab.value}
                 onClick={() => setActiveTab(tab.value)}
-                className={`px-4 py-2 rounded-full border ${
+                className={`shrink-0 px-4 py-2 text-sm rounded-full border ${
                   activeTab === tab.value
                     ? "border-white text-white"
                     : "border-gray-600 text-gray-400"
@@ -229,7 +238,7 @@ const Page = () => {
           </div>
 
           {/* ORDER LOADING */}
-          {isOrderLoading ? (
+          {orderList.isFirstLoading ? (
             <CardListSkeleton
               variant="ticket"
               count={2}
@@ -238,7 +247,7 @@ const Page = () => {
             />
           ) : (
             <>
-              {orders.length === 0 && <NoData />}
+              {orderList.isLoaded && orders.length === 0 && <NoData />}
 
               {orders.map((order) => {
               
@@ -277,12 +286,12 @@ style={{ backgroundColor: order?.colorCode}}
                     {/* ITEMS */}
                     <div className="border-t border-white/40 pt-3 text-sm">
                       {order.items.map((item, i) => (
-                        <div key={i} className="flex justify-between mb-2">
-                          <div>
+                        <div key={i} className="flex justify-between gap-3 mb-2">
+                          <div className="min-w-0">
                             <p className="italic">{item.product.name}</p>
                             <p className="opacity-80">Quantity: {item.quantity}</p>
                           </div>
-                          <p>${item.price}</p>
+                          <p className="shrink-0">${Number(item.price || 0).toFixed(2)}</p>
                         </div>
                       ))}
                     </div>
@@ -292,11 +301,11 @@ style={{ backgroundColor: order?.colorCode}}
 
                       {/* QUEUED */}
                       {order.status === "QUEUED" && (
-                        <div className="flex gap-3">
+                        <div className="flex gap-2">
                           <button
                             onClick={() => handleMarkUnavailable(order._id)}
                             disabled={isThisLoading}
-                            className="flex-1 py-2 rounded-full flex justify-center items-center gap-2 bg-white text-black"
+                            className="flex-1 whitespace-nowrap px-2 py-3 text-sm font-semibold rounded-full flex justify-center items-center gap-2 bg-white text-black"
                           >
                             Mark Unavailable
                           </button>
@@ -304,7 +313,7 @@ style={{ backgroundColor: order?.colorCode}}
                           <button
                             onClick={() => handleUpdateStatus(order._id, "IN_PROGRESS", "start")}
                             disabled={isThisLoading}
-                            className="flex-1 py-2 rounded-full flex justify-center items-center gap-2 bg-white text-black"
+                            className="flex-1 whitespace-nowrap px-2 py-3 text-sm font-semibold rounded-full flex justify-center items-center gap-2 bg-white text-black"
                           >
                             Start Making
                           </button>
@@ -340,13 +349,14 @@ style={{ backgroundColor: order?.colorCode}}
                               }));
                             }}
                             onTouchEnd={() => handleEnd(order._id)}
+                            onTouchCancel={() => handleEnd(order._id)}
                             onTouchMove={(e) => handleMove(e.touches[0].clientX, order._id)}
                             style={{
                               left: sliderState[order._id]?.position || 0,
                               transition: sliderState[order._id]?.dragging ? "none" : "all 0.3s ease",
                               pointerEvents: isThisLoading ? "none" : "auto",
                             }}
-                            className="absolute w-14 h-14 bg-gradient-to-r from-purple-600 to-indigo-500 rounded-full flex items-center justify-center text-white cursor-pointer"
+                            className="absolute w-14 h-14 bg-gradient-to-r from-purple-600 to-indigo-500 rounded-full flex items-center justify-center text-white text-sm cursor-pointer touch-none select-none"
                           >
                             Slide
                           </div>
@@ -371,6 +381,8 @@ style={{ backgroundColor: order?.colorCode}}
                   </div>
                 );
               })}
+
+              <LoadMore list={orderList} variant="ticket" label="Loading more orders…" />
             </>
           )}
         </>

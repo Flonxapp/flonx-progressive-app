@@ -23,13 +23,13 @@ const PaymentPage = () => {
   }
 
   return (
-    <div className="px-3">
+    <div className="px-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       <div className="flex items-center justify-between relative pt-6 pb-6 ">
         <Navigate />
         <h1 className="text-[16px] italic">
           {purpose === "tip" ? "Tip Payment" : "Payment"}
         </h1>
-        <div></div>
+        <div className="w-10"></div>
       </div>
       <Elements stripe={stripePromise} options={{ clientSecret }}>
         <CheckoutForm clientSecret={clientSecret} purpose={purpose} />

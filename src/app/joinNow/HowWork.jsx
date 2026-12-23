@@ -67,7 +67,7 @@ const HowWork = () => {
           },
         ].map((item, i) => (
           <div key={i} className="flex gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#822CE7] to-[#BB82FF] flex items-center justify-center text-xl">
+            <div className="w-12 h-12 shrink-0 rounded-full bg-gradient-to-br from-[#822CE7] to-[#BB82FF] flex items-center justify-center text-xl">
               {item?.Icon}
             </div>
             <div>
@@ -135,7 +135,7 @@ const HowWork = () => {
    </div>
 
       {/* ===== Bottom Light Section ===== */}
-      <div className=" bottom-0 left-0 w-full mt-11 bg-[#E5E5E5] text-black  p-4">
+      <div className=" bottom-0 left-0 w-full mt-11 bg-[#E5E5E5] text-black px-4 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
         <div className="text-center">
           <h3 className="font-semibold">Continue Without App</h3>
           <p className="text-sm text-gray-600 mt-2">

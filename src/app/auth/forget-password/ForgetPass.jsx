@@ -27,8 +27,8 @@ const router = useRouter();
   };
 
   return (
-    <div className="flex font-nunito justify-center items-center min-h-screen px-4 lg:px-0 bg-[#0F0B1A]">
-      <div className="w-full max-w-lg p-8 border-[#2A2448] rounded-lg bg-[#822CE71A]">
+    <div className="flex font-nunito justify-center items-center min-h-page px-4 lg:px-0 bg-[#0F0B1A]">
+      <div className="w-full max-w-lg p-5 sm:p-8 border-[#2A2448] rounded-lg bg-[#822CE71A]">
         {/* Title */}
         <h2 className="text-2xl font-semibold text-white mb-2 italic">
           Forget Password
@@ -51,7 +51,7 @@ const router = useRouter();
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter Email Address"
-              className="w-full px-3 py-2 bg-[#1D1733] border border-[#2A2448] text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#822CE7] placeholder-white/70"
+              className="w-full px-3 py-3 bg-[#1D1733] border border-[#2A2448] text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#822CE7] placeholder-white/70"
               required
             />
           </div>

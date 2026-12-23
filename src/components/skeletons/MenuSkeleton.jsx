@@ -2,7 +2,7 @@ import { Skeleton, SkeletonRegion } from "./Skeleton";
 import { CardListSkeleton } from "./CardListSkeleton";
 
 const Tabs = () => (
-  <div className="flex gap-3 mt-6 overflow-hidden">
+  <div className="flex gap-2 mt-5 overflow-hidden">
     {["w-16", "w-24", "w-20", "w-24"].map((width, i) => (
       <Skeleton key={i} className={`h-10 shrink-0 ${width}`} rounded="rounded-full" />
     ))}
@@ -17,9 +17,9 @@ export const CategoryTabsSkeleton = ({ label = "Loading categories…" }) => (
 
 // Whole venue page: venue card, search, category tabs and products.
 export const MenuSkeleton = ({ label = "Loading menu…" }) => (
-  <div className="pt-16 px-3 pb-40">
+  <div className="pt-[72px] px-3 pb-32">
     <SkeletonRegion label={label}>
-      <div className="mt-6 bg-[#1A0E2E] rounded-2xl p-4 border border-[#2A2448]">
+      <div className="mt-4 bg-[#1A0E2E] rounded-2xl p-4 border border-[#2A2448]">
         <div className="flex items-center gap-4">
           <Skeleton className="w-[70px] h-[70px] shrink-0" rounded="rounded-2xl" />
           <div className="flex-1 space-y-2">
@@ -32,6 +32,6 @@ export const MenuSkeleton = ({ label = "Loading menu…" }) => (
       <Skeleton className="h-10 w-full mt-4" />
       <Tabs />
     </SkeletonRegion>
-    <CardListSkeleton variant="product" count={4} className="mt-6 space-y-4" />
+    <CardListSkeleton variant="product" count={4} className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2" />
   </div>
 );

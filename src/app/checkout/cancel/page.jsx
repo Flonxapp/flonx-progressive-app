@@ -6,7 +6,7 @@ import React from 'react'
 const Page = () => {
   return (
     <div>
-      <div className="h-screen bg-white rounded-lg shadow-lg p-6">
+      <div className="min-h-page bg-white p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
 
         {/* Header */}
         <div className="items-center mb-6">

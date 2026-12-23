@@ -104,7 +104,7 @@ const SignIn = () => {
           <Link
             href="/auth/forget-password"
             onClick={rememberReturn}
-            className="text-sm text-[#BB82FF]"
+            className="py-2 text-sm text-[#BB82FF]"
           >
             Forgot password?
           </Link>

@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import logo from "../../../public/img/logo.png";
 import Link from "next/link";
 import { IoMdNotificationsOutline } from "react-icons/io";
-import { MdDeleteOutline, MdOutlineNotificationImportant } from "react-icons/md";
+import { MdDeleteOutline, MdOutlineNotificationImportant, MdOutlineReceiptLong } from "react-icons/md";
 import { useDeleteNotificationMutation, useGetNotificationQuery, useSeeAllNotificationsMutation } from "@/redux/Api/webmanageApi";
 import { toast } from "react-toastify";
 import AccountMenu from "./AccountMenu";
@@ -16,6 +16,16 @@ const { data: notificationData, isLoading } = useGetNotificationQuery();
 const [deleteNotification] = useDeleteNotificationMutation();
   const [allSeeNotification]  = useSeeAllNotificationsMutation();
   const [showNotifications, setShowNotifications] = useState(false);
+  const notificationsRef = useRef(null);
+
+  useEffect(() => {
+    if (!showNotifications) return;
+    const close = (e) => {
+      if (!notificationsRef.current?.contains(e.target)) setShowNotifications(false);
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [showNotifications]);
 const notifications = notificationData?.data?.result || [];
 const unreadCount = notificationData?.data?.meta?.unreadCount || 0;
  const handleReadAll = async () => {
@@ -40,39 +50,42 @@ const handleDeleteNotification = async (id) => {
   }
 };
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-[#822CE71A] backdrop-blur-md shadow-sm">
-      <div className="flex items-center justify-between px-3 md:px-12 py-4">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-[#1A0E2E]/90 backdrop-blur-md shadow-sm pt-[env(safe-area-inset-top)]">
+      <div className="flex items-center justify-between gap-2 px-3 h-[72px] mx-auto max-w-3xl">
         {/* Left - Logo */}
-        <Link href="/">
+        <Link href="/" className="min-w-[56px] shrink">
           <Image
             src={logo}
             alt="Logo"
             width={120}
             height={40}
             priority
-            className="w-[92px] sm:w-[120px] h-auto"
+            className="w-[80px] sm:w-[120px] h-auto"
           />
         </Link>
 
         {/* Right Side */}
-        <div className="flex items-center gap-2 relative">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 sm:relative">
           {/* Notification Button */}
          
 
           <Link href="/myOrder">
             <button
-              className="px-3 py-2 text-sm rounded-full text-[#BB82FF] font-semibold
+              aria-label="My Order"
+              className="flex h-10 items-center justify-center whitespace-nowrap px-2.5 sm:px-4 text-xs sm:text-sm rounded-full text-[#BB82FF] font-semibold
               border border-[#822CE7]
               hover:scale-105 active:scale-95
               transition-all duration-300 shadow-md hover:shadow-lg"
             >
-              My Order
+              {/* icon only on very narrow phones */}
+              <MdOutlineReceiptLong className="text-xl min-[350px]:hidden" />
+              <span className="hidden min-[350px]:inline">My Order</span>
             </button>
           </Link>
 
           <Link href="/joinNow">
             <button
-              className="px-3 py-2 text-base rounded-full text-white font-semibold
+              className="flex h-10 items-center whitespace-nowrap px-2.5 sm:px-4 text-xs sm:text-sm rounded-full text-white font-semibold
               bg-gradient-to-tr from-[#822CE7] to-[#BB82FF]
               hover:scale-105 active:scale-95
               transition-all duration-300 shadow-md hover:shadow-lg"
@@ -83,9 +96,11 @@ const handleDeleteNotification = async (id) => {
 
           <AccountMenu />
 
+          <div ref={notificationsRef}>
            <button
             onClick={() => setShowNotifications((prev) => !prev)}
-            className="relative p-2 rounded-full text-white 
+            aria-label="Notifications"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full text-white 
               bg-gradient-to-tr from-[#822CE7] to-[#BB82FF]
               hover:scale-105 active:scale-95
               transition-all duration-300 shadow-md hover:shadow-lg"
@@ -101,7 +116,7 @@ const handleDeleteNotification = async (id) => {
 
           {/* Notification Popup */}
           {showNotifications && (
-  <div className="absolute top-14 right-0 w-[380px] bg-[#1A102C] border border-[#822CE7]/30 rounded-2xl shadow-2xl overflow-hidden">
+  <div className="absolute top-full mt-2 left-3 right-3 sm:left-auto sm:right-0 sm:w-[380px] bg-[#1A102C] border border-[#822CE7]/30 rounded-2xl shadow-2xl overflow-hidden">
 
     {/* Header */}
     <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-[#822CE7] to-[#BB82FF]">
@@ -115,7 +130,7 @@ const handleDeleteNotification = async (id) => {
       {notifications.length > 0 && (
         <button
           onClick={handleReadAll}
-          className="text-xs bg-white/20 px-3 py-1 rounded-full hover:bg-white/30 transition"
+          className="text-xs whitespace-nowrap bg-white/20 px-3 py-2 rounded-full hover:bg-white/30 transition"
         >
           Mark all read
         </button>
@@ -123,7 +138,7 @@ const handleDeleteNotification = async (id) => {
     </div>
 
     {/* Body */}
-    <div className="max-h-[450px] overflow-y-auto">
+    <div className="max-h-[min(450px,65dvh)] overflow-y-auto overscroll-contain">
       {isLoading ? (
         <ListSkeleton label="Loading notifications…" />
       ) : notifications.length > 0 ? (
@@ -135,7 +150,7 @@ const handleDeleteNotification = async (id) => {
             }`}
           >
             <div className="flex items-start justify-between gap-3">
-  <div className="flex-1">
+  <div className="flex-1 min-w-0">
     <div className="flex items-center gap-2 mb-1">
       <span className="text-xs px-2 py-1 rounded-full bg-[#822CE7]/20 text-[#BB82FF]">
         {item.type.replaceAll("_", " ")}
@@ -192,6 +207,7 @@ const handleDeleteNotification = async (id) => {
     </div>
   </div>
 )}
+          </div>
         </div>
       </div>
     </nav>

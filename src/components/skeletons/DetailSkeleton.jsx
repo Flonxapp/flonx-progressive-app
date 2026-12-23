@@ -4,25 +4,25 @@ import { Skeleton, SkeletonRegion } from "./Skeleton";
 
 // item details: picture, then the bottom sheet with quantity and button
 const Item = () => (
-  <>
-    <div className="flex justify-center mt-8">
-      <Skeleton className="w-[260px] h-[260px] z-20" rounded="rounded-3xl" />
+  <div className="flex min-h-[calc(100dvh-80px-env(safe-area-inset-top))] flex-col">
+    <div className="relative z-10 flex justify-center mt-2 -mb-20">
+      <Skeleton className="w-[min(260px,34dvh)] min-w-[180px] aspect-square" rounded="rounded-3xl" />
     </div>
-    <div className="absolute bottom-0 left-0 w-full h-[70%] bg-gradient-to-br from-[#2A124B] to-[#140625] rounded-t-[60px] px-6 pt-36">
+    <div className="flex flex-1 flex-col bg-gradient-to-br from-[#2A124B] to-[#140625] rounded-t-[40px] px-6 pt-24 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       <div className="flex flex-col items-center gap-3">
         <Skeleton className="h-6 w-40" />
         <Skeleton className="h-4 w-56" />
         <Skeleton className="h-7 w-24" rounded="rounded-full" />
         <Skeleton className="h-6 w-16" />
       </div>
-      <div className="flex items-center justify-center gap-8 mt-10">
+      <div className="flex items-center justify-center gap-8 mt-6">
         <Skeleton className="w-14 h-14" rounded="rounded-full" />
         <Skeleton className="h-6 w-6" />
         <Skeleton className="w-14 h-14" rounded="rounded-full" />
       </div>
-      <Skeleton className="h-12 w-full mt-12" rounded="rounded-full" />
+      <Skeleton className="h-12 w-full mt-8" rounded="rounded-full" />
     </div>
-  </>
+  </div>
 );
 
 // live order status: order code panel and status row
@@ -94,7 +94,7 @@ const Info = () => (
 
 // full screen pickup code with the confirm slider
 const Pickup = () => (
-  <div className="min-h-screen flex flex-col justify-between items-center p-6">
+  <div className="min-h-page flex flex-col justify-between items-center p-6">
     <Skeleton className="h-6 w-40" />
     <div className="flex flex-col items-center gap-4">
       <Skeleton className="h-[72px] w-56" />

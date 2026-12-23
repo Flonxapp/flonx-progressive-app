@@ -33,7 +33,7 @@ const SingleOrder = () => {
         <div className="flex items-center justify-between relative pt-6 pb-6">
           <Navigate />
           <h1 className="text-[16px] italic">My Order</h1>
-          <div></div>
+          <div className="w-10"></div>
         </div>
         <DetailSkeleton variant="order" label="Loading order…" />
       </div>
@@ -100,12 +100,12 @@ const SingleOrder = () => {
       <div className="flex items-center justify-between relative pt-6 pb-6">
         <Navigate />
         <h1 className="text-[16px] italic">My Order</h1>
-        <div></div>
+        <div className="w-10"></div>
       </div>
 
       <div>
         <div
-          className="p-11 rounded-3xl text-center"
+          className="px-4 py-10 rounded-3xl text-center"
           style={{
             backgroundColor: `${statusColor}1A`,
           }}
@@ -124,13 +124,13 @@ const SingleOrder = () => {
           }}
         >
           <div
-            className="flex justify-center items-center w-[50px] h-[50px] rounded-xl"
+            className="flex shrink-0 justify-center items-center w-[50px] h-[50px] rounded-xl"
             style={{ border: `1px solid ${statusColor}` }}
           >
             {currentStatus.icon}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h1 className="font-semibold" style={{ color: statusColor }}>
               {currentStatus.text}
             </h1>
@@ -148,7 +148,7 @@ const SingleOrder = () => {
           <button
             onClick={handleCancel}
             disabled={isCancelling}
-            className="w-full mt-6 border border-red-500 text-red-400 py-2 rounded-full disabled:opacity-50"
+            className="w-full mt-6 border border-red-500 text-red-400 py-3 rounded-full disabled:opacity-50"
           >
             {isCancelling ? "Cancelling…" : "Cancel order & get refund"}
           </button>

@@ -5,7 +5,7 @@ import { CardListSkeleton } from "./CardListSkeleton";
 export const ShiftSkeleton = ({ label = "Loading your shift…" }) => (
   <div className="px-3">
     <SkeletonRegion label={label}>
-      <div className="flex items-center justify-between pt-24 pb-6">
+      <div className="flex items-center justify-between pt-[92px] pb-5">
         <div className="flex items-center gap-3">
           <Skeleton className="w-10 h-10" rounded="rounded-full" />
           <Skeleton className="h-5 w-28" />

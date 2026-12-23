@@ -59,8 +59,8 @@ const ResetPass = () => {
   };
 
   return (
-    <div className="flex font-nunito justify-center items-center min-h-screen px-4 lg:px-0">
-      <div className="w-full max-w-lg p-6 lg:p-8 rounded-lg bg-[#822CE71A]">
+    <div className="flex font-nunito justify-center items-center min-h-page px-4 lg:px-0">
+      <div className="w-full max-w-lg p-5 sm:p-8 rounded-lg bg-[#822CE71A]">
 
         {/* Title */}
         <h2 className="text-2xl font-semibold mb-2">
@@ -87,7 +87,7 @@ const ResetPass = () => {
             ]}
           >
             <Input
-              style={{ height: "50px" }}
+              className="custom-input"
               type={showPassword ? "text" : "password"}
               placeholder="Enter new password"
               suffix={
@@ -124,7 +124,7 @@ const ResetPass = () => {
             ]}
           >
             <Input
-              style={{ height: "50px" }}
+              className="custom-input"
               type={showConfirmPassword ? "text" : "password"}
               placeholder="Confirm password"
               suffix={

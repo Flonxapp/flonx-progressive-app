@@ -18,10 +18,10 @@ const Page = () => {
   return (
     <div className="px-4 pt-6 pb-11">
       {/* HEADER */}
-      <div className="flex justify-between">
+      <div className="flex items-center justify-between">
         <Navigate />
         <h1 className="text-[16px] italic">Venue Details</h1>
-        <div></div>
+        <div className="w-10"></div>
       </div>
 
       {/* NO DATA */}
@@ -38,7 +38,7 @@ const Page = () => {
           <div className="flex justify-center py-4">
             <Image
               className="w-[90px] h-[90px] object-cover rounded-2xl"
-              src={venue?.logo}
+              src={venue?.logo || "/img/shopImage.png"}
               alt="Logo"
               width={100}
               height={100}

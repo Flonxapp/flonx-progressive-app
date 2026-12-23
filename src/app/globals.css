@@ -24,6 +24,37 @@ li{
   list-style: none;
 }
 
+/* ---- phones ---- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  overflow-wrap: break-word;
+}
+/* icons keep their size next to long text */
+svg {
+  flex-shrink: 0;
+}
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* iOS zooms the page when a focused field is smaller than 16px */
+@media (max-width: 767px) {
+  .ant-input,
+  .custom-input,
+  .custom-input input {
+    font-size: 16px !important;
+  }
+}
+
 .custom-scroll {
   scrollbar-width: thin; /* Firefox */
   scrollbar-color: #822CE7 #1A1333;
@@ -71,6 +102,9 @@ li{
   color: white !important;
 }
 /* Placeholder color */
+.custom-input .ant-input {
+  color: white !important;
+}
 .custom-input::placeholder {
   color: white !important;
   opacity: 0.7;

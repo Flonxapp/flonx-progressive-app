@@ -91,7 +91,7 @@ export default function PaymentSuccess() {
   const isOk = result === "succeeded" || result === "processing";
 
   return (
-    <div className="h-screen bg-white rounded-lg shadow-lg p-6">
+    <div className="min-h-page bg-white p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       <div className="flex justify-center mb-6">
         <h2 className="text-2xl flex gap-1 items-center font-bold text-gray-800">
           <RIghtArray /> {purpose === "tip" ? "Tip" : "Payment"}

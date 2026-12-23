@@ -7,6 +7,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // one full screen below the phone's status bar / notch
+      minHeight: {
+        page: "calc(100dvh - env(safe-area-inset-top))",
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",

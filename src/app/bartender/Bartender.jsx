@@ -86,14 +86,14 @@ const Bartender = () => {
 };
 
   return (
-    <div className="px-3">
+    <div className="px-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       {/* Header */}
-      <div className="flex items-center justify-between pt-6 pb-6">
+      <div className="flex items-center justify-between pt-6 pb-2">
         <Navigate />
       </div>
 
       {/* Title */}
-      <div className="text-center mb-10">
+      <div className="text-center mb-6">
         <h1 className="text-2xl font-semibold">
           Tip Your Bartender
         </h1>
@@ -103,7 +103,7 @@ const Bartender = () => {
       </div>
 
       {/* Amount Buttons */}
-      <div className="space-y-4">
+      <div className="grid grid-cols-2 gap-3">
         {amounts.map((amt) => (
           <button
             key={amt}
@@ -117,7 +117,7 @@ const Bartender = () => {
                 : "border-[#2A2448] bg-[#1A0830]"
             }`}
           >
-            <span className="bg-gradient-to-r from-[#BB82FF] to-[#822CE7] bg-clip-text text-transparent font-semibold">
+            <span className={`text-lg font-semibold ${selected === amt ? "text-white" : "text-[#BB82FF]"}`}>
               ${amt}
             </span>
           </button>
@@ -132,6 +132,8 @@ const Bartender = () => {
           </label>
           <input
             type="number"
+            inputMode="decimal"
+            min="1"
             value={customAmount}
             onChange={(e) =>
               setCustomAmount(e.target.value)
@@ -144,7 +146,7 @@ const Bartender = () => {
 
       {/* Buttons */}
       <div className="mt-8 space-y-4">
-        <div className="flex gap-4">
+        <div className="flex gap-3">
           {/* Custom */}
           <button
             onClick={() => {
@@ -175,8 +177,8 @@ const Bartender = () => {
         </div>
 
         {/* Skip */}
-        <Link href="/myOrder">
-          <button className="w-full mt-6 py-4 rounded-full bg-[#E5E5E5] text-[#BB82FF]">
+        <Link href="/myOrder" className="block">
+          <button className="w-full py-4 rounded-full bg-[#E5E5E5] text-[#822CE7] font-semibold">
             Skip & Continue Ordering
           </button>
         </Link>
@@ -185,7 +187,7 @@ const Bartender = () => {
       {/* PAYMENT MODAL */}
       {showPaymentModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-          <div className="bg-[#1A0E2E] w-[90%] max-w-md rounded-2xl p-5 border border-[#2A2448]">
+          <div className="bg-[#1A0E2E] w-[90%] max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-5 border border-[#2A2448]">
             <h2 className="text-lg font-bold text-white mb-4">
               Previous Used Cards
             </h2>
@@ -230,7 +232,7 @@ const Bartender = () => {
                   setShowPaymentModal(false);
                   createOrder(selectedCard);
                 }}
-                className="w-full bg-white text-black py-2 rounded-full"
+                className="w-full bg-white text-black py-3 rounded-full"
               >
                 Pay
               </button>
@@ -240,7 +242,7 @@ const Bartender = () => {
                   setShowPaymentModal(false);
                   createOrder("");
                 }}
-                className="w-full border border-white text-white py-2 rounded-full"
+                className="w-full border border-white text-white py-3 rounded-full"
               >
                 Pay with New Card
               </button>
@@ -249,7 +251,7 @@ const Bartender = () => {
                 onClick={() =>
                   setShowPaymentModal(false)
                 }
-                className="w-full text-gray-400 text-sm"
+                className="w-full py-2 text-gray-400 text-sm"
               >
                 Cancel
               </button>

@@ -31,7 +31,7 @@ const JoinNow = () => {
         <Navigate></Navigate>
 
           <h1 className="text-[16px] italic">Join Now</h1>
-          <div></div>
+          <div className="w-10"></div>
         </div>
 
         {/* Logo Section */}
@@ -76,7 +76,7 @@ const JoinNow = () => {
         {/* Card 1 */}
         <div className="mt-6 bg-gradient-to-br from-[#2A124B] to-[#1A0830] rounded-3xl p-3 shadow-xl border border-[#2A2448]">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#822CE7] to-[#BB82FF] flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 rounded-full bg-gradient-to-br from-[#822CE7] to-[#BB82FF] flex items-center justify-center">
               <Glass></Glass>
             </div>
             <div>
@@ -109,7 +109,7 @@ const JoinNow = () => {
         {/* Card 2 */}
         <div className="mt-8 bg-gradient-to-br from-[#2A124B] to-[#1A0830] rounded-3xl p-3 shadow-xl border border-[#2A2448]">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#822CE7] to-[#BB82FF] flex items-center justify-center">
+            <div className="w-12 h-12 shrink-0 rounded-full bg-gradient-to-br from-[#822CE7] to-[#BB82FF] flex items-center justify-center">
               <HomeIco></HomeIco>
             </div>
             <div>

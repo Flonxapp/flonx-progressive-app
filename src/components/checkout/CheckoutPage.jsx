@@ -144,11 +144,11 @@ export default function CheckoutPage() {
   const totalQuantity = viewCart?.data?.totalQuantity || 0;
 
   return (
-    <div className="px-3">
+    <div className="px-3 pb-[calc(7rem+env(safe-area-inset-bottom))]">
       <div className="flex items-center justify-between relative pt-6 pb-6">
         <Navigate />
         <h1 className="text-[16px] italic">Checkout</h1>
-        <div></div>
+        <div className="w-10"></div>
       </div>
 
       {/* Cart Items */}
@@ -166,8 +166,8 @@ export default function CheckoutPage() {
                 key={item._id}
                 className="bg-[#1A0E2E] p-4 rounded-2xl border border-[#2A2448]"
               >
-                <div className="flex justify-between items-center border-b border-[#2A2448] pb-4">
-                  <div className="flex gap-4 items-center">
+                <div className="flex justify-between items-center gap-3 border-b border-[#2A2448] pb-4">
+                  <div className="flex min-w-0 gap-3 sm:gap-4 items-center">
                  <Image
   src={
     item?.product?.image?.trim()
@@ -177,16 +177,16 @@ export default function CheckoutPage() {
   alt={item?.product?.name || "Product"}
   width={70}
   height={70}
-  className="rounded-xl bg-[#FEE2E2]"
+  className="w-[70px] h-[70px] shrink-0 object-cover rounded-xl bg-[#FEE2E2]"
 />
                
-                    <div>
-                      <h3 className="text-[16px]">{item.product.name}</h3>
-                      <p className="text-sm text-gray-400">
+                    <div className="min-w-0">
+                      <h3 className="text-[16px] leading-snug line-clamp-2">{item.product.name}</h3>
+                      <p className="text-sm text-gray-400 truncate">
                         {item.product.tags?.join(", ")}
                       </p>
                       <p className="text-[13px] text-gray-400 italic">
-                        ${item.product.price}
+                        ${Number(item.product.price || 0).toFixed(2)}
                       </p>
                     </div>
                   </div>
@@ -195,7 +195,8 @@ export default function CheckoutPage() {
                   <button
                     onClick={() => handleRemove(productId)}
                     disabled={isLoadingAction(productId, "delete")}
-                    className="w-[40px] h-[40px] rounded-full bg-[#471b1bc4] flex justify-center items-center disabled:opacity-70"
+                    aria-label={`Remove ${item.product.name}`}
+                    className="w-[40px] h-[40px] shrink-0 rounded-full bg-[#471b1bc4] flex justify-center items-center disabled:opacity-70"
                   >
                     {isLoadingAction(productId, "delete") ? (
                       <span className="loader-border w-5 h-5 border-l-2 border-white rounded-full animate-spin"></span>
@@ -266,10 +267,11 @@ export default function CheckoutPage() {
       </div>
 
       {/* Bottom Total Bar */}
-      <div className="fixed bottom-0 left-0 w-full bg-[#822CE7] p-4 flex justify-between items-center">
+      <div className="fixed bottom-0 left-0 z-40 w-full bg-[#822CE7] px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
         <div>
           <p className="text-white font-bold">{totalQuantity} Items</p>
-          <p className="text-[#1D1733] font-bold">${totalPrice}</p>
+          <p className="text-white/90 font-bold">${Number(totalPrice).toFixed(2)}</p>
         </div>
 
         <button
@@ -281,7 +283,7 @@ export default function CheckoutPage() {
             }
           }}
           disabled={orderLoading}
-          className="bg-white text-black px-6 py-2 rounded-full font-semibold flex items-center justify-center gap-2 disabled:opacity-70"
+          className="whitespace-nowrap bg-white text-black px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 disabled:opacity-70"
         >
           {orderLoading ? (
             <>
@@ -292,15 +294,16 @@ export default function CheckoutPage() {
             "Place Order"
           )}
         </button>
+        </div>
 
         {showPaymentModal && (
           <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-            <div className="bg-[#1A0E2E] w-[90%] max-w-md rounded-2xl p-5 border border-[#2A2448]">
+            <div className="bg-[#1A0E2E] w-[90%] max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-5 border border-[#2A2448]">
               <h2 className="text-lg font-bold text-white mb-4">
                 Previous Used Cards
               </h2>
 
-              <p className="text-sm text-gray-400 mb-4">Total: ${totalPrice}</p>
+              <p className="text-sm text-gray-400 mb-4">Total: ${Number(totalPrice).toFixed(2)}</p>
 
               {/* Cards List */}
               <div className="space-y-3 max-h-[250px] overflow-y-auto">
@@ -347,7 +350,7 @@ export default function CheckoutPage() {
                     setShowPaymentModal(false);
                     crateOrder(selectedCard);
                   }}
-                  className="w-full bg-white text-black py-2 rounded-full font-semibold"
+                  className="w-full bg-white text-black py-3 rounded-full font-semibold"
                 >
                   Pay
                 </button>
@@ -358,7 +361,7 @@ export default function CheckoutPage() {
                     setShowPaymentModal(false);
                     crateOrder("");
                   }}
-                  className="w-full border border-white text-white py-2 rounded-full"
+                  className="w-full border border-white text-white py-3 rounded-full"
                 >
                   Pay with New Card
                 </button>
@@ -366,7 +369,7 @@ export default function CheckoutPage() {
                 {/* Cancel */}
                 <button
                   onClick={() => setShowPaymentModal(false)}
-                  className="w-full text-gray-400 text-sm"
+                  className="w-full py-2 text-gray-400 text-sm"
                 >
                   Cancel
                 </button>

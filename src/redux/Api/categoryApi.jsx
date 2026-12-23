@@ -7,6 +7,8 @@ const settingApi = baseApi.injectEndpoints({
         return {
           url: `/category/venue-categories/${id}`,
           method: "GET",
+          // the API returns only 10 without a limit
+          params: { limit: 100 },
         };
       },
       providesTags: ["videos"],

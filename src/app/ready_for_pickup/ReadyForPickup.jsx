@@ -77,7 +77,7 @@ const color = order?.colorCode || "#F97316";
 
   return (
    <div
-  className="min-h-screen text-white flex flex-col justify-between p-6"
+  className="min-h-page text-white flex flex-col justify-between gap-8 px-5 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
   style={{
     backgroundColor: color,
   }}
@@ -90,7 +90,7 @@ const color = order?.colorCode || "#F97316";
 
       {/* Order Code */}
       <div className="text-center">
-        <h1 className="text-7xl font-bold tracking-widest">
+        <h1 className="text-[clamp(3.5rem,20vw,4.5rem)] leading-none font-bold tracking-widest">
           {order?.orderCode || "----"}
         </h1>
         <p className="text-xl mt-3 opacity-90">
@@ -115,6 +115,7 @@ const color = order?.colorCode || "#F97316";
     onMouseMove={(e) => handleMove(e.clientX)}
     onTouchStart={() => !isLoading && setDragging(true)}
     onTouchEnd={handleEnd}
+    onTouchCancel={handleEnd}
     onTouchMove={(e) => handleMove(e.touches[0].clientX)}
     style={{
       left: position,
@@ -122,7 +123,7 @@ const color = order?.colorCode || "#F97316";
       pointerEvents: isLoading ? "none" : "auto",
       background: color, // 👉 dynamic colorCode
     }}
-    className="absolute w-14 h-14 rounded-full flex items-center justify-center text-white font-semibold cursor-pointer"
+    className="absolute w-14 h-14 rounded-full flex items-center justify-center text-white text-sm font-semibold cursor-pointer touch-none select-none"
   >
     {isLoading ? (
       <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -132,9 +133,11 @@ const color = order?.colorCode || "#F97316";
   </div>
 </div>
 
-        <p className="text-center mt-4 text-sm opacity-80">
-          • Copper Alley Bar
-        </p>
+        {order?.venue?.name && (
+          <p className="text-center mt-4 text-sm opacity-80">
+            • {order.venue.name}
+          </p>
+        )}
       </div>
     </div>
   );

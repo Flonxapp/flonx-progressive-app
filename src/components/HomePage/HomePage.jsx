@@ -13,19 +13,17 @@ import {
 } from '@react-google-maps/api';
 
 import { CardListSkeleton } from "../skeletons";
+import LoadMore from "../shared/LoadMore";
+import { useGrowingList } from "@/lib/useGrowingList";
 
 const HomePage = () => {
   const [locationValue, setLocationValue] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 10;
-
   const [searchTerm, setSearchTerm] = useState("");
   const [lat, setLat] = useState();
   const [lng, setLng] = useState();
   const [maxDistance, setMaxDistance] = useState(5);
 
   const [autocomplete, setAutocomplete] = useState(null);
-  const [allVenues, setAllVenues] = useState([]);
   // venues load once we know the location, or without it if the visitor
   // blocks location or doesn't answer the prompt
   const [locationReady, setLocationReady] = useState(false);
@@ -34,16 +32,14 @@ const HomePage = () => {
 
   const currentLocationRef = useRef({ lat: null, lng: null, address: "" });
 
-  const { data: venue, isLoading, isFetching } = useGetVenueQuery(
-    { searchTerm, page: currentPage, limit: pageSize, lat, lng, maxDistance },
-    { skip: !locationReady }
+  const venues = useGrowingList(
+    useGetVenueQuery,
+    { searchTerm, lat, lng, maxDistance },
+    { skip: !locationReady },
   );
 
-  // nothing to show yet: waiting for the location or for the first page
-  const isListLoading =
-    allVenues.length === 0 &&
-    (!locationReady || isFetching || venue?.data?.result?.length > 0);
-  const isLoadingMore = isFetching && currentPage > 1 && allVenues.length > 0;
+  // nothing to show yet: waiting for the location or for the first venues
+  const isListLoading = !locationReady || venues.isFirstLoading;
 
   const { isLoaded } = useJsApiLoader({
     googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
@@ -89,8 +85,6 @@ const HomePage = () => {
         setLng(currentLng);
         setLocationOff(false);
         setLocationReady(true);
-        setCurrentPage(1);
-        setAllVenues([]);
 
         currentLocationRef.current.lat = currentLat;
         currentLocationRef.current.lng = currentLng;
@@ -116,34 +110,6 @@ const HomePage = () => {
     return () => clearTimeout(fallback);
   }, []);
 
-  // ✅ venue data merge
-  useEffect(() => {
-    if (venue?.data?.result) {
-      if (currentPage === 1) {
-        setAllVenues(venue.data.result);
-      } else {
-        setAllVenues((prev) => [...prev, ...venue.data.result]);
-      }
-    }
-  }, [venue, currentPage]);
-
-  // ✅ infinite scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const windowHeight = window.innerHeight;
-      const fullHeight = document.documentElement.scrollHeight;
-
-      if (scrollTop + windowHeight >= fullHeight - 100) {
-        if (venue?.data?.meta?.totalPages > currentPage && !isLoading) {
-          setCurrentPage((prev) => prev + 1);
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [currentPage, venue, isLoading]);
-
   const handlePlaceChanged = () => {
     if (autocomplete) {
       const place = autocomplete.getPlace();
@@ -155,8 +121,6 @@ const HomePage = () => {
         setLng(newLng);
         setLocationOff(false);
         setLocationReady(true);
-        setCurrentPage(1);
-        setAllVenues([]);
         setLocationValue(place.formatted_address);
       }
     }
@@ -168,30 +132,26 @@ const HomePage = () => {
       setLat(currentLocationRef.current.lat);
       setLng(currentLocationRef.current.lng);
       setLocationValue(currentLocationRef.current.address);
-      setCurrentPage(1);
-      setAllVenues([]);
     }
   };
 
   const handleSearch = (value) => {
     setSearchTerm(value);
-    setCurrentPage(1);
-    setAllVenues([]);
   };
 
   return (
-    <div className="space-y-4 mt-20 p-3">
+    <div className="space-y-4 pt-[84px] px-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
 
       {/* 🔍 Search */}
-      <div className="grid grid-cols-3 gap-3 items-center mt-4">
+      <div className="grid grid-cols-[minmax(0,1fr)_104px] sm:grid-cols-3 gap-3 items-center">
         <Input
-          placeholder="Search Venue..."
-          className="custom-input"
+          placeholder="Search venue..."
+          className="custom-input col-span-2 sm:col-span-1"
           value={searchTerm}
           onChange={(e) => handleSearch(e.target.value)}
         />
 
-        {isLoaded && (
+        {isLoaded ? (
           <Autocomplete
             onLoad={(auto) => setAutocomplete(auto)}
             onPlaceChanged={handlePlaceChanged}
@@ -204,18 +164,22 @@ const HomePage = () => {
               onBlur={handleLocationBlur} 
             />
           </Autocomplete>
+        ) : (
+          <Input placeholder="Search location" className="custom-input" disabled />
         )}
 
         <Input
           type="number"
-          placeholder="Max Distance (km)"
+          inputMode="numeric"
+          min={1}
+          suffix="km"
+          aria-label="Maximum distance in km"
+          placeholder="Distance"
           className="custom-input"
           value={maxDistance}
           disabled={!lat || !lng}
           onChange={(e) => {
             setMaxDistance(Number(e.target.value));
-            setCurrentPage(1);
-            setAllVenues([]);
           }}
         />
       </div>
@@ -228,30 +192,31 @@ const HomePage = () => {
       )}
 
       {/* 📦 Venue List */}
-      {allVenues.map((item) => (
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {venues.items.map((item) => (
         <div
           key={item._id}
           className="bg-[#1A0E2E] rounded-2xl p-4 shadow-lg border border-[#2A2448]"
         >
           <Link href={"/venue/" + item._id}>
-            <div className="flex justify-between items-center">
-              <div className="flex items-center gap-4">
+            <div className="flex justify-between items-center gap-3">
+              <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                 <Image
                   src={item.logo || "/img/shopImage.png"}
                   alt={item.name}
                   width={70}
                   height={70}
-                  className="w-[70px] h-[70px] object-cover rounded-2xl"
+                  className="w-[70px] h-[70px] shrink-0 object-cover rounded-2xl"
                 />
-                <div className="space-y-2">
-                  <h2 className="text-[17px] text-white font-semibold">{item.name}</h2>
-                  <span className={`py-[4px] px-[12px] rounded-full text-sm ${
+                <div className="min-w-0 space-y-1.5">
+                  <h2 className="text-[17px] leading-snug text-white font-semibold line-clamp-2">{item.name}</h2>
+                  <span className={`inline-block py-[3px] px-[12px] rounded-full text-sm ${
                     item.isOpen ? "text-[#22C55E] bg-[#22C55E33]" : "text-[#EF4444] bg-[#EF444433]"
                   }`}>
                     {item.isOpen ? "• Open" : "• Closed"}
                   </span>
                   <p className="text-gray-400 text-[12px] flex gap-1 items-center">
-                    <LocationIco /> {item.address}
+                    <LocationIco /> <span className="min-w-0 line-clamp-2">{item.address}</span>
                   </p>
                 </div>
               </div>
@@ -260,15 +225,14 @@ const HomePage = () => {
           </Link>
         </div>
       ))}
+      </div>
 
       {isListLoading && (
-        <CardListSkeleton variant="venue" count={4} label="Loading venues…" />
+        <CardListSkeleton variant="venue" count={4} className="grid grid-cols-1 gap-4 md:grid-cols-2" label="Loading venues…" />
       )}
-      {isLoadingMore && (
-        <CardListSkeleton variant="venue" count={1} label="Loading more venues…" />
-      )}
+      <LoadMore list={venues} variant="venue" label="Loading more venues…" />
 
-      {!isListLoading && venue && allVenues.length === 0 && (
+      {venues.isLoaded && venues.items.length === 0 && (
         <div className="text-center text-[#C9C6D6] py-10">
           <p className="font-semibold text-white">No venues found</p>
           <p className="text-sm mt-1">

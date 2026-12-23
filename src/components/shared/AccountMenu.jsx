@@ -53,17 +53,17 @@ const AccountMenu = () => {
   const email = profile?.data?.email || profile?.data?.user?.email;
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="sm:relative" ref={ref}>
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={isCustomer ? "Account" : "Sign in"}
-        className="p-2 rounded-full text-white bg-white/10 border border-[#822CE7]/50 hover:scale-105 active:scale-95 transition"
+        className="flex h-10 w-10 items-center justify-center rounded-full text-white bg-white/10 border border-[#822CE7]/50 hover:scale-105 active:scale-95 transition"
       >
         <FaRegUserCircle className="text-2xl" />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-14 w-64 rounded-2xl border border-[#822CE7]/30 bg-[#1A102C] p-4 shadow-2xl">
+        <div className="absolute right-3 sm:right-0 top-full mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-[#822CE7]/30 bg-[#1A102C] p-4 shadow-2xl">
           {isCustomer ? (
             <>
               <p className="font-semibold text-white truncate">

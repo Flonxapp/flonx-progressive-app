@@ -14,7 +14,7 @@ export const inputClass =
   "w-full px-3 py-3 bg-[#1D1733] border border-[#2A2448] text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-[#822CE7] placeholder-white/40";
 
 export const AuthShell = ({ title, subtitle, children, backHref = "/" }) => (
-  <div className="min-h-screen bg-[#0F0B1A] px-4 pb-10">
+  <div className="min-h-page bg-[#0F0B1A] px-4 pb-10">
     <div className="max-w-md mx-auto">
       <div className="flex items-center justify-between pt-6">
         <Link
@@ -47,12 +47,12 @@ export const PasswordInput = (props) => {
   const [show, setShow] = useState(false);
   return (
     <div className="relative">
-      <input {...props} type={show ? "text" : "password"} className={inputClass} />
+      <input {...props} type={show ? "text" : "password"} className={`${inputClass} pr-12`} />
       <button
         type="button"
         aria-label={show ? "Hide password" : "Show password"}
         onClick={() => setShow((v) => !v)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+        className="absolute right-0 top-0 h-full px-4 text-gray-400"
       >
         {show ? <FaRegEye /> : <FaEyeSlash />}
       </button>

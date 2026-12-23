@@ -77,7 +77,7 @@ const VerifyEmail = () => {
   if (!email) {
     return (
       <AuthShell title="Confirm your email">
-        <Link href="/auth/sign-up" className="text-[#BB82FF] underline">
+        <Link href="/auth/sign-up" className="inline-block py-2 text-[#BB82FF] underline">
           Start sign-up
         </Link>
       </AuthShell>

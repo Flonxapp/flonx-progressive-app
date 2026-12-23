@@ -38,11 +38,11 @@ const ItemDetails = () => {
 
   if (isLoading) {
     return (
-      <div>
+      <div className="flex min-h-page flex-col">
         <div className="flex items-center justify-between pt-6 pb-4 px-3">
           <Navigate />
           <h1 className="text-[16px] italic">Item Details</h1>
-          <div />
+          <div className="w-10" />
         </div>
         <DetailSkeleton variant="item" label="Loading item…" />
       </div>
@@ -50,29 +50,31 @@ const ItemDetails = () => {
   }
 
   return (
-    <div>
+    <div className="flex min-h-page flex-col">
 
       {/* Header */}
       <div className="flex items-center justify-between pt-6 pb-4 px-3">
         <Navigate />
         <h1 className="text-[16px] italic">Item Details</h1>
-        <div />
+        <div className="w-10" />
       </div>
 
       {/* Image */}
-      <div className="flex justify-center mt-8">
-        <div className="w-[260px] h-[260px] z-20 rounded-3xl border border-purple-400/20 flex items-center justify-center">
+      <div className="relative z-10 flex justify-center mt-2 -mb-20">
+        <div className="w-[min(260px,34dvh)] min-w-[180px] aspect-square overflow-hidden rounded-3xl bg-[#1A0E2E] border border-purple-400/20 flex items-center justify-center">
     <Image
   src={product?.image?.trim() ? product.image : "/img/default.png"}
   alt={product?.name || "Product"}
   width={220}
   height={220}
+  className="h-full w-full object-cover"
+  priority
 />
         </div>
       </div>
 
       {/* Bottom Section */}
-      <div className="absolute bottom-0 left-0 w-full h-[70%] bg-gradient-to-br from-[#2A124B] to-[#140625] rounded-t-[60px] px-6 pt-36">
+      <div className="flex flex-1 flex-col bg-gradient-to-br from-[#2A124B] to-[#140625] rounded-t-[40px] px-6 pt-24 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
 
         {/* Info */}
         <div className="text-center">
@@ -92,13 +94,14 @@ const ItemDetails = () => {
   • {product?.isAvailable ? "In Stock" : "Out of Stock"}
 </div>
 
-          <p className="mt-2 text-lg font-bold">$ {product?.price}</p>
+          <p className="mt-2 text-lg font-bold">${Number(product?.price || 0).toFixed(2)}</p>
         </div>
 
         {/* Quantity */}
-        <div className="flex items-center justify-center gap-8 mt-10">
+        <div className="flex items-center justify-center gap-8 mt-6">
           <button
             onClick={() => setQty(qty > 1 ? qty - 1 : 1)}
+            aria-label="Less"
             className="w-14 h-14 rounded-full bg-purple-500 text-2xl"
           >
             −
@@ -108,6 +111,7 @@ const ItemDetails = () => {
 
           <button
             onClick={() => setQty(qty + 1)}
+            aria-label="More"
             className="w-14 h-14 flex justify-center items-center rounded-full bg-purple-500 text-2xl"
           >
             <Plus />
@@ -115,7 +119,7 @@ const ItemDetails = () => {
         </div>
 
         {/* Add To Cart */}
-        <div className="mt-12">
+        <div className="mt-auto pt-8">
           <button
             onClick={handleAddToCart}
             disabled={loading}

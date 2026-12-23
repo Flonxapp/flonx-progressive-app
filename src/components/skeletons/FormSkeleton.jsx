@@ -4,7 +4,7 @@ import { Skeleton, SkeletonRegion } from "./Skeleton";
 export const FormSkeleton = ({ fields = 1, label }) => (
   <SkeletonRegion
     label={label}
-    className="flex justify-center items-center min-h-screen px-4 lg:px-0"
+    className="flex justify-center items-center min-h-page px-4 lg:px-0"
   >
     <div className="w-full max-w-lg p-8 rounded-lg bg-[#822CE71A]">
       <Skeleton className="h-8 w-48 mb-3" />

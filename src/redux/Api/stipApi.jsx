@@ -13,9 +13,10 @@ const stripeApi = baseApi.injectEndpoints({
 
   
     getMyOrder: builder.query({
-      query: ({ status }) => ({
-        url: `/order/get-my-orders?status=${status}`,
+      query: ({ status, page, limit }) => ({
+        url: `/order/get-my-orders`,
         method: "GET",
+        params: { status, page, limit },
       }),
       providesTags: ["Orders"],
     }),

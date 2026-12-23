@@ -69,8 +69,8 @@ const Verify = () => {
 };
 
   return (
-    <div className="flex font-nunito justify-center items-center min-h-screen px-4 lg:px-0 bg-[#0F0B1A]">
-      <div className="w-full max-w-lg p-8 border-[#2A2448] rounded-lg bg-[#822CE71A]">
+    <div className="flex font-nunito justify-center items-center min-h-page px-4 lg:px-0 bg-[#0F0B1A]">
+      <div className="w-full max-w-lg p-5 sm:p-8 border-[#2A2448] rounded-lg bg-[#822CE71A]">
 
         {/* Title */}
         <h2 className="text-2xl font-semibold text-white mb-2">
@@ -82,16 +82,19 @@ const Verify = () => {
         </p>
 
         {/* OTP */}
-        <div className="flex justify-center mb-5 gap-2">
+        <div className="mb-5">
           <OTPInput
             value={otp}
             onChange={setOtp}
             numInputs={6}
-            renderSeparator={<span className="mx-1"></span>}
+            inputType="tel"
+            containerStyle="justify-center gap-2 sm:gap-3"
             renderInput={(props) => (
               <input
                 {...props}
-                className="w-12 h-12 text-center bg-[#1D1733] text-lg rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white"
+                // the library sets width: 1em inline
+                style={{ ...props.style, width: "100%" }}
+                className="min-w-0 max-w-12 h-12 text-center bg-[#1D1733] text-lg rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white"
               />
             )}
           />
@@ -123,7 +126,7 @@ const Verify = () => {
           <button
             onClick={handleResend}
             disabled={isResendLoading}
-            className="text-[#D17C51] pl-2"
+            className="text-[#D17C51] px-2 py-2 -my-2"
           >
             {isResendLoading ? "Sending..." : "Resend"}
           </button>
